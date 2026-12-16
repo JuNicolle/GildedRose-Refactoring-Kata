@@ -7,11 +7,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class GildedRoseTest {
 
     @Test
-    void foo() {
-        Item[] items = new Item[] { new Item("foo", 0, 0) };
-        GildedRose app = new GildedRose(items);
+    void updateQuality_decreasesNormalItemQualityAndSellIn() {
+        Item item = new Item("foo", 10, 20);
+        GildedRose app = new GildedRose(new Item[] { item });
+
         app.updateQuality();
-        assertEquals("fixme", app.items[0].name);
+        
+        assertEquals(9, item.sellIn);
+        assertEquals(19, item.quality);
     }
 
 }
